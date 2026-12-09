@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
       <section className="bg-white py-16">
         <div className="mx-auto max-w-3xl px-6">
           <div className="mb-10 rounded-lg bg-bg-accent p-4 text-sm text-text-muted">
-            Last updated August 6, 2026.
+            Last updated December 9, 2026.
           </div>
 
           <div className="prose prose-slate max-w-none prose-headings:font-poppins prose-headings:text-navy prose-a:text-primary">
@@ -80,10 +80,63 @@ export default function PrivacyPolicyPage() {
             <p>
               We do not sell your data. We share information with subprocessors
               that help us run the service: hosting providers (such as AWS,
-              Vercel, and Render), payment processing (Stripe), and transactional
-              email (Resend). Each subprocessor is bound by contractual
+              Vercel, and Render), payment processing (Stripe), transactional
+              email (Resend), and website analytics (Google Analytics). Each subprocessor is bound by contractual
               confidentiality and security obligations. We may also disclose
               information when required by law.
+            </p>
+
+            <h2>Analytics and Cookies</h2>
+            <p>
+              Every page of our marketing site at www.mysurgeryquote.com loads{" "}
+              <strong>Google Analytics 4</strong> (measurement ID{" "}
+              <code>G-LM5F06L9QX</code>) through Google&apos;s gtag.js tag.
+              Google Analytics records page views and, through its enhanced
+              measurement, scrolls, outbound link clicks, file downloads, form
+              interactions, site search, and embedded video plays. With each
+              event it collects the page address and title, the referring page,
+              device type, browser, operating system, screen size, language, and
+              an approximate location (city, region, and country) that Google
+              derives from your IP address; Google Analytics does not log or
+              store the IP address itself. It sets first-party cookies
+              (<code>_ga</code> and <code>_ga_LM5F06L9QX</code>) that give your
+              browser a random identifier so a returning visitor can be
+              recognized across visits; these cookies last up to two years
+              unless you clear them.
+            </p>
+            <p>
+              <strong>Google Signals is turned on.</strong> When a visitor is
+              signed in to a Google account and has Ads Personalization turned
+              on in that account, Google associates the visit with that account.
+              This lets Google Analytics report visitors across devices and
+              estimate aggregate demographics and interests, and it makes
+              audiences built from site visits available to Google&apos;s
+              advertising products. To support this, your browser also sends
+              requests to Google advertising domains (such as
+              stats.g.doubleclick.net and google.com/ads/ga-audiences). Google
+              does not tell us who signed-in visitors are.
+              You can control this in your Google account&apos;s ad settings; see{" "}
+              <a
+                href="https://policies.google.com/technologies/partner-sites"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                how Google uses information from sites that use its services
+              </a>
+              .
+            </p>
+            <p>
+              <strong>How to opt out.</strong> Install Google&apos;s{" "}
+              <a
+                href="https://tools.google.com/dlpage/gaoptout"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google Analytics Opt-out Browser Add-on
+              </a>
+              , use a content blocker, or block or clear cookies for this site
+              in your browser. Google Analytics does not act on your
+              browser&apos;s &quot;Do Not Track&quot; setting.
             </p>
 
             <h2>Data Retention</h2>
