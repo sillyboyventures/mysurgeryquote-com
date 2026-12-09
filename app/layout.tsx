@@ -79,6 +79,15 @@ const softwareApplicationSchema = {
   ],
 };
 
+// Google Analytics 4: MySurgeryQuote account, property 516320707, web
+// stream 13130668153. Measurement IDs are public, so it lives in code.
+// Loads on production builds only. Client-side route changes are counted by
+// the stream's enhanced-measurement history-change setting (on), so no
+// manual page_view is sent (it would double-count).
+const GA_MEASUREMENT_ID = "G-LM5F06L9QX";
+const LOAD_GA = process.env.VERCEL_ENV === "production";
+const GTAG_INIT = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -89,6 +98,17 @@ export default function RootLayout({
       lang="en"
       className={`${poppins.variable} ${inter.variable} antialiased`}
     >
+      <head>
+        {LOAD_GA && (
+          <>
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+            />
+            <script dangerouslySetInnerHTML={{ __html: GTAG_INIT }} />
+          </>
+        )}
+      </head>
       <body className="font-inter flex min-h-screen flex-col bg-background text-text">
         <script
           type="application/ld+json"
