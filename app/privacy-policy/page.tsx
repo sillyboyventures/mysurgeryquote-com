@@ -105,17 +105,15 @@ export default function PrivacyPolicyPage() {
               unless you clear them.
             </p>
             <p>
-              <strong>Google Signals is turned on.</strong> When a visitor is
-              signed in to a Google account and has Ads Personalization turned
-              on in that account, Google associates the visit with that account.
-              This lets Google Analytics report visitors across devices and
-              estimate aggregate demographics and interests, and it makes
-              audiences built from site visits available to Google&apos;s
-              advertising products. To support this, your browser also sends
-              requests to Google advertising domains (such as
-              stats.g.doubleclick.net and google.com/ads/ga-audiences). Google
-              does not tell us who signed-in visitors are.
-              You can control this in your Google account&apos;s ad settings; see{" "}
+              <strong>No advertising use.</strong> Google Signals is turned off
+              for our Google Analytics property, and the property is not linked
+              to any Google Ads account. Google Analytics therefore does not
+              associate your visit with your Google account, does not build
+              advertising audiences from visits to our site, and we do not send
+              site data to Google&apos;s advertising products. Our site does not
+              load advertising, remarketing, or ad-network tags. Google&apos;s
+              own handling of the data its Analytics service receives is
+              described in{" "}
               <a
                 href="https://policies.google.com/technologies/partner-sites"
                 target="_blank"
