@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 
 const inputClass =
   "mt-1 w-full rounded-lg border border-border px-3 py-2.5 text-text outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30";
 const labelClass = "block text-sm font-medium text-text";
 
 const INQUIRY_TYPES = ["Sales", "Support", "Partnership", "Integration", "Other"];
+
+const subscribeNoop = () => () => {};
 
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
@@ -16,14 +18,20 @@ export default function ContactForm() {
   const [inquiryType, setInquiryType] = useState("Sales");
   const [message, setMessage] = useState("");
 
-  // Pre-fill from ?subject= (e.g. /contact?subject=Nextech+Early+Access)
-  useEffect(() => {
-    const subject = new URLSearchParams(window.location.search).get("subject");
-    if (!subject) return;
+  // Pre-fill from ?subject= (e.g. /contact?subject=Nextech+Early+Access).
+  // The query string is read through useSyncExternalStore (null on the server
+  // and during hydration), and applied once by adjusting state during render.
+  const subject = useSyncExternalStore(
+    subscribeNoop,
+    () => new URLSearchParams(window.location.search).get("subject"),
+    () => null,
+  );
+  const [appliedSubject, setAppliedSubject] = useState<string | null>(null);
+  if (subject && subject !== appliedSubject) {
+    setAppliedSubject(subject);
     setMessage(subject);
-    if (/nextech|integration/i.test(subject)) setInquiryType("Integration");
-    else setInquiryType("Other");
-  }, []);
+    setInquiryType(/nextech|integration/i.test(subject) ? "Integration" : "Other");
+  }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

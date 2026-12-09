@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
+
+const subscribeNoop = () => () => {};
 
 type Article = {
   title: string;
@@ -14,10 +16,19 @@ type Article = {
 export default function HelpSearch({ articles }: { articles: Article[] }) {
   const [q, setQ] = useState("");
 
-  useEffect(() => {
-    const p = new URLSearchParams(window.location.search).get("q");
-    if (p) setQ(p);
-  }, []);
+  // Pre-fill from ?q=. The query string is read through useSyncExternalStore
+  // (null on the server and during hydration), and applied once by adjusting
+  // state during render.
+  const urlQuery = useSyncExternalStore(
+    subscribeNoop,
+    () => new URLSearchParams(window.location.search).get("q"),
+    () => null,
+  );
+  const [appliedQuery, setAppliedQuery] = useState<string | null>(null);
+  if (urlQuery && urlQuery !== appliedQuery) {
+    setAppliedQuery(urlQuery);
+    setQ(urlQuery);
+  }
 
   const query = q.trim().toLowerCase();
   const filtered = useMemo(
