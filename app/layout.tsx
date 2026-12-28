@@ -43,7 +43,7 @@ const organizationSchema = {
   "@type": "Organization",
   name: "MySurgeryQuote",
   url: "https://www.mysurgeryquote.com",
-  logo: "https://www.mysurgeryquote.com/brand/logo-white.png",
+  logo: "https://www.mysurgeryquote.com/brand/logo-on-white.png",
   description:
     "Quoting software for surgical practices and medical spas. Professional patient quotes in under 2 minutes with automatic fee calculations and branded PDFs. HIPAA compliant.",
   sameAs: [],

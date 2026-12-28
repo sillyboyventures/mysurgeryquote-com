@@ -42,7 +42,7 @@ const llms = await get("/llms.txt");
 console.log("em-dash count:", (llms.match(new RegExp(DASH, "g")) || []).length, "(want 0)");
 
 console.log("\n===== FIX 6: cache headers =====");
-for (const p of ["/og/home.png", "/brand/logo-white.png", "/icons/icon-hipaa.svg"]) {
+for (const p of ["/og/home.png", "/brand/logo-on-blue.png", "/brand/logo-on-navy.png", "/brand/logo-on-white.png", "/favicon.png", "/icons/icon-hipaa.svg"]) {
   console.log(`${p} -> ${(await head(p)).get("cache-control")}`);
 }
 
