@@ -85,12 +85,12 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <Image
-              src="/brand/logo-white.png"
+              src="/brand/logo-on-navy.png"
               alt="MySurgeryQuote"
-              width={200}
+              width={237}
               height={33}
               quality={100}
-              className="h-auto w-[200px]"
+              className="h-auto w-[237px]"
             />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
               The quoting tool built for medical practices. Accurate pricing,

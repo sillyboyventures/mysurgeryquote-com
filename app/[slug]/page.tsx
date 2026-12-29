@@ -95,7 +95,7 @@ export default async function BlogPostPage({
       name: "MySurgeryQuote",
       logo: {
         "@type": "ImageObject",
-        url: "https://www.mysurgeryquote.com/brand/logo-white.png",
+        url: "https://www.mysurgeryquote.com/brand/logo-on-white.png",
       },
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": canonical },

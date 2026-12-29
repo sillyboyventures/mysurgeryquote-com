@@ -104,13 +104,13 @@ export default function Header() {
       >
         <Link href="/" aria-label="MySurgeryQuote home" className="shrink-0">
           <Image
-            src="/brand/logo-white.png"
+            src="/brand/logo-on-blue.png"
             alt="MySurgeryQuote"
-            width={220}
+            width={261}
             height={37}
             quality={100}
             priority
-            className="h-auto w-[220px]"
+            className="h-auto w-[261px] max-w-[calc(100vw-5.5rem)]"
           />
         </Link>
 
@@ -177,12 +177,12 @@ export default function Header() {
         <div className="fixed inset-0 z-50 flex flex-col bg-primary text-white lg:hidden">
           <div className="flex items-center justify-between px-4 py-3 sm:px-6">
             <Image
-              src="/brand/logo-white.png"
+              src="/brand/logo-on-blue.png"
               alt="MySurgeryQuote"
-              width={220}
-              height={37}
+              width={237}
+              height={33}
               quality={100}
-              className="h-auto w-[200px]"
+              className="h-auto w-[237px]"
             />
             <button
               type="button"

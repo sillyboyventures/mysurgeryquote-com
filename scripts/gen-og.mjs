@@ -1,17 +1,14 @@
-// One-off generator for the homepage Open Graph image.
-// Renders an SVG (navy background, white wordmark, tagline) to a 1200x630 PNG.
+// Read-only check of the homepage share picture, public/og/home.png.
+//
+// home.png is finished artwork (the MySurgeryQuote logo), committed to the repo. This script
+// used to draw an old text-only picture over it. It must never write that file: to change the
+// picture, replace public/og/home.png with new artwork.
 import sharp from "sharp";
-import { mkdir } from "node:fs/promises";
 
-const svg = `
-<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="630" fill="#001D39"/>
-  <text x="600" y="300" font-family="'Segoe UI', Arial, sans-serif" font-size="88"
-        font-weight="700" fill="#FFFFFF" text-anchor="middle">MySurgeryQuote</text>
-  <text x="600" y="384" font-family="'Segoe UI', Arial, sans-serif" font-size="42"
-        font-weight="400" fill="#93C5FD" text-anchor="middle">Quotes in Under 2 Minutes</text>
-</svg>`;
-
-await mkdir("public/og", { recursive: true });
-await sharp(Buffer.from(svg)).png().toFile("public/og/home.png");
-console.log("Wrote public/og/home.png");
+const FILE = "public/og/home.png";
+const { width, height, format } = await sharp(FILE).metadata();
+if (format !== "png" || width !== 1200 || height !== 630) {
+  console.error(`${FILE} should be a 1200x630 PNG, found ${width}x${height} ${format}`);
+  process.exit(1);
+}
+console.log(`${FILE} is the finished 1200x630 artwork. Nothing was written.`);
